@@ -1,0 +1,102 @@
+[format]
+	pretty = format:%C(yellow)%h %Cblue%>(14)%ad %Cgreen%<(10)%aN %Creset%s
+[alias]
+	# the new stuff
+	diff-name-only = "!f() { git diff --shortstat $@; git diff --name-only $@; }; f"
+	diff-fuzzy = "!f() { \
+		git diff-name-only $* \
+		| fzf \
+			-0 \
+			--header=\"Git Diff ($*) \n\
+(add)     ⌥+s add selected file(s) (⌥+p with --patch) 	⌥+w add all files\n\
+(reset)   ⌥+f reset selected file(s)	⌥+r reset all files \n\
+(restore) ⌥+j restore selected file(s)	⌥+u restore all files \"\
+			--header-lines=1 \
+			--prompt='File ❯ ' \
+      --reverse \
+      --border-label='┤   File diffs ├' \
+      --border-label-pos=center:top \
+      --preview-window 'up,60%,border-bottom' \
+      --preview-window '+3' \
+			--margin=1 \
+			--keep-right \
+			--no-sort \
+			--ansi \
+			--multi \
+			-0 \
+			--preview \"git diff $* --color=always -- {}\" \
+			--bind \"alt-s:execute-silent(git add -- {+})+reload(git diff-name-only $*)\" \
+			--bind \"alt-p:execute(git add -p -- {+})+reload(git diff-name-only $*)\" \
+			--bind \"alt-w:execute-silent(git add -u)+reload(git diff-name-only $*)\" \
+			--bind \"alt-f:execute-silent(git reset -q -- {+})+reload(git diff-name-only $*)\" \
+			--bind \"alt-r:execute-silent(git reset -q .)+reload(git diff-name-only $*)\" \
+			--bind \"alt-j:execute-silent(git restore -- {+})+reload(git diff-name-only $*)\" \
+			--bind \"alt-u:execute-silent(git restore .)+reload(git diff-name-only $*)\" \
+      --bind \"ctrl-d:preview-half-page-down\" \
+      --bind \"ctrl-u:preview-half-page-up\" \
+      --bind \"enter:execute(echo {} | sed -r 's_^_:/_')+abort\"; \
+	}; f"
+	fdiff = diff-fuzzy
+	
+	log-fuzzy = "!f() { \
+		git log --color=always --date=relative $* \
+		| fzf \
+			--no-sort \
+			--header=\"Git Log\n\
+⌥+f preview file stats\n\
+⌥+p toggle preview\n\
+⌃+ clear query (cancel if empty)\"\
+			--prompt='Commit ❯ ' \
+			--ansi \
+			--delimiter=' ' \
+			--nth=2.. \
+			--color=hl:-1:reverse,hl+:-1:reverse \
+			--multi \
+      --reverse \
+      --border-label='┤   Commits ├' \
+      --preview-window up:60%:border-bottom:wrap,~3 \
+			--preview \"git show --decorate --format=medium --color=always {1} $*\" \
+			--bind 'alt-p:toggle-preview,alt-f:preview(git show --decorate --stat --format=medium --color=always {1})' \
+      --bind 'ctrl-c:cancel' \
+      --bind \"ctrl-d:preview-half-page-down\" \
+      --bind \"ctrl-u:preview-half-page-up\" \
+		| cut -d' ' -f1; \
+	}; f"
+	flog = log-fuzzy
+
+	status-fuzzy = "!f() { \
+    FZF_DEFAULT_COMMAND='git -c color.ui=always status -sb' \
+		fzf \
+			--header-lines=1 \
+			--header=\"Git Status \n\
+(add)     ⌥+s add selected file(s)	⌥+w add all files \n\
+(reset)   ⌥+f reset selected file(s)	⌥+r reset all files \n\
+(restore) ⌥+j restore selected file(s)	⌥+u restore all files \"\
+			--prompt='File ❯ ' \
+			--border \
+      --reverse \
+      --border-label='┤   Status ├' \
+			--margin=1 \
+			--bind \"alt-s:execute-silent(echo {+2} | xargs git add --)+reload(eval \\$FZF_DEFAULT_COMMAND)\" \
+			--bind \"alt-w:execute-silent(git add -u)+reload(eval \\$FZF_DEFAULT_COMMAND)\" \
+			--bind \"alt-f:execute-silent(echo {+2} | xargs git reset -q --)+reload(eval \\$FZF_DEFAULT_COMMAND)\" \
+			--bind \"alt-r:execute-silent(git reset -q .)+reload(eval \\$FZF_DEFAULT_COMMAND)\" \
+			--bind \"alt-j:execute-silent(echo {+2} | xargs git restore --)+reload(eval \\$FZF_DEFAULT_COMMAND)\" \
+			--bind \"alt-u:execute-silent(git restore .)+reload(eval \\$FZF_DEFAULT_COMMAND)\" \
+			--keep-right \
+			--no-sort \
+			--ansi \
+			--multi \
+		| sed -e 's/^.../:\\//'; }; f"
+	fstatus = status-fuzzy
+
+	# the old stuff
+	
+	puf = push --force-with-lease
+	pu = push origin
+	bc = branch --show-current
+	brr = "!git branch -r | fzf --ansi --tac --preview-window right:70% --preview 'git log --color=always -n $LINES $(echo {} | sed s/^..//)'" 
+	sw = "!f() { git bf $@ | xargs git switch; }; f"
+  bf = "!f() { git branch --color=always | fzf --layout=reverse --prompt='Branch ❯ ' --border-label='┤   Local branches ├' --ansi --tac --preview-window up:60%:border-horizontal --preview 'git log --date=relative --color=always -n $(($LINES - 2)) $(echo {} | sed s/^..//)' ${1:+-1 --query $1} | sed s/^..// | xargs echo; }; f"
+	bfm = "!f() { git branch --color=always | fzf --layout=reverse-list --ansi --tac --multi --preview-window up:70% --preview 'git log --graph --color=always -n $(($LINES - 2)) $(echo {} | sed s/^..//)' ${1:+--query $1} | sed s/^..// | xargs echo; }; f"
+	bd = "!git bfm | xargs git branch -D"

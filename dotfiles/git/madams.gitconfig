@@ -1,0 +1,30 @@
+[core]
+  pager = delta
+[interactive]
+  diffFilter = delta --color-only
+[delta]
+  navigate = true
+  dark = true
+  syntax-theme = Catppuccin Mocha
+  side-by-side = true
+[diff]
+  colorMoved = default
+[mergetool "nvimdiff4"]
+  cmd = nvim -d $LOCAL $BASE $REMOTE $MERGED -c '$wincmd w' -c 'wincmd J' 
+[merge]
+  tool = nvimdiff4
+  prompt = false
+[alias]
+  root = rev-parse --show-toplevel
+  pu = push
+  puf = push --force-with-lease
+  current = branch --show-current
+  squash = commit --amend --no-edit
+  tagl = !git tag --list | fzf --ansi --preview-window=up:50% --preview \"git log --color=always {}\"
+  stashl = !git stash list | fzf --multi --delimiter : --preview-window 70%:up --preview \"git stash show -p --color=always {1}\" | cut -d : -f1
+  ignore = update-index --assume-unchanged
+  # Detect moved or copied lines
+  blame = blame -M -C -w
+  show-timestamp = show --pretty=format:%ar --quiet
+[pull]
+  rebase = true

@@ -1,0 +1,61 @@
+format = """
+${custom.apple}\
+$directory\
+$cmd_duration\
+$fill\
+$python\
+$git_branch\
+$git_state\
+${custom.cursor}\
+$line_break\
+$character\
+"""
+
+command_timeout=1000
+
+# Inserts a blank line between shell prompts
+add_newline = true
+
+[character]
+success_symbol = "[❯](blue)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](green)"
+
+# Fill character (empty space) between the left and right prompt
+[fill]
+symbol = " "
+
+[directory]
+truncation_length=8
+truncation_symbol="/"
+read_only=' 󰌾'
+style='cyan'
+
+[python]
+symbol = ' '
+pyenv_version_name = false
+
+[git_state]
+rebase='rebasing'
+merge='merging'
+revert='reverting'
+cherry_pick='cherry-picking'
+bisect='bisecting'
+am='am'
+am_or_rebase='am_or_rebase'
+
+[git_branch]
+symbol=' '
+
+[custom.cursor]
+command="printf '%b' '\\033[3 q'"
+unsafe_no_escape=true
+description="Set cursor shape to underline"
+when="return 0"
+
+[custom.apple]
+command="if [[ $(uname) == 'Darwin' ]]; then printf '󰀵 '; fi"
+unsafe_no_escape=false
+description="Show apple logo if on mac"
+style="fg:gray bg:none"
+when="return 0"

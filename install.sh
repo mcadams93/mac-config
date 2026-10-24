@@ -1,7 +1,12 @@
-# wezterm
-brew install --cask wezterm
+#! /usr/bin/env zsh
 
-# aerospace window manager
-brew install --cask nikitabobko/tap/aerospace
+# This directory
+git_root=${0:a:h}
 
-./dotfiles/install.sh
+# Run all scripts in install/
+for script in ${git_root}/install/*; do
+  # Run script
+  echo "Run '$script'"
+  "$script"
+done
+
