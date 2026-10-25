@@ -8,7 +8,7 @@ exec-on-workspace-change = ['/bin/bash', '-c',
   'exec-and-forget borders active_color=0xffe1e3e4 inactive_color=0xff494d64 width=0'
 ]
 
-persistent-workspaces = ["C", "T", "S", "N", "A"]
+persistent-workspaces = ["C", "T", "S", "N", "A", "F"]
 
 # Start AeroSpace at login
 start-at-login = true
@@ -92,17 +92,19 @@ cmd-ctrl-alt-shift-up = 'move up'
 cmd-ctrl-alt-shift-right = 'move right'
 
 # See: https://nikitabobko.github.io/AeroSpace/commands#workspace
-alt-C = 'workspace C' # browser
+alt-c = 'workspace C' # browser
 alt-t = 'workspace T' # terminal
 alt-s = 'workspace S' # slack
 alt-n = 'workspace N' # private
 alt-a = 'workspace A' # zoom
+alt-f = 'workspace F' # finder/other
 
 alt-shift-c = 'move-node-to-workspace C'
 alt-shift-t = 'move-node-to-workspace T'
 alt-shift-s = 'move-node-to-workspace S'
 alt-shift-n = 'move-node-to-workspace N'
 alt-shift-a = 'move-node-to-workspace A'
+alt-shift-f = 'move-node-to-workspace F'
 
 cmd-ctrl-alt-shift-f = 'fullscreen'
 
