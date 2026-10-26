@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#! /usr/bin/env bash
 
 repos_dir="$HOME/repos"
 lazygit_dir="$repos_dir/lazygit"

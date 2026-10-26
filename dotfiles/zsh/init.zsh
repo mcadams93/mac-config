@@ -147,4 +147,9 @@ path=("$HOME/go/bin" $path)
 path=("${config_dir}/../bin" $path)
 
 # Zoxide
-eval "$(zoxide init zsh --cmd cd)"
+# eval "$(zoxide init zsh --cmd cd)"
+eval "$(zoxide init zsh)"
+alias cd="z"
+
+# Eza
+alias ls="eza -l -a --git -h --icons"
