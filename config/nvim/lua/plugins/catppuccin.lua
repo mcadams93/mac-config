@@ -21,6 +21,8 @@ M.setup = function()
     custom_highlights = function(colors)
       return {
         FloatBorder = { fg = colors.overlay0 },
+        NormalFloat = { bg = colors.base },
+        TreesitterContext = { bg = colors.base },
         -- highlight for yank region
         HighlightedyankRegion = { bg = colors.overlay0 },
         -- highlight for breakpoint signs
