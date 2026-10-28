@@ -19,6 +19,7 @@ vim.pack.add({
   'https://github.com/nvim-lualine/lualine.nvim',
   'https://github.com/stevearc/dressing.nvim',
   { src = 'https://github.com/Bekaboo/dropbar.nvim', version = 'v14.2.1' },
+  'https://github.com/j-hui/fidget.nvim',
 
   -- LSP, completion, formatting
   'https://github.com/hrsh7th/nvim-cmp',
@@ -58,6 +59,7 @@ require('plugins/telescope').setup()
 --Appearance
 require('plugins/catppuccin').setup()
 require('plugins/dropbar').setup()
+require('plugins/fidget').setup()
 require('mini.icons').setup()
 require('plugins/which-key').setup()
 require('plugins/lualine').setup()
