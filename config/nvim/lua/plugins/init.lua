@@ -80,3 +80,4 @@ require('plugins/osc52').setup()
 -- Git
 require('plugins/gitsigns').setup()
 require('plugins/fugitive').setup()
+require('plugins/pr-comments').setup()

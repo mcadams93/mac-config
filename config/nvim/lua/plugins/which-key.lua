@@ -29,6 +29,8 @@ M.setup = function()
     { '<leader>w',  group = 'lsp workspace' },
     { '<leader>c',  group = 'lsp action' },
     { '<leader>g',  group = 'goto' },
+    { '<leader>p',  group = 'PR' },
+    { '<leader>pr', group = 'PR Comments' },
   }
 end
 
