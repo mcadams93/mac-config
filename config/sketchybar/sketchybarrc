@@ -48,15 +48,13 @@ sketchybar --default icon.font="SF Pro:Semibold:15.0"  \
 source $ITEM_DIR/aerospace.sh
 source $ITEM_DIR/front_app.sh
 
-# -- Right Side Of Notch Items --
-source $ITEM_DIR/media.sh
-
 # -- Right Side Items --
 source $ITEM_DIR/calendar.sh
 source $ITEM_DIR/volume.sh
 source $ITEM_DIR/battery.sh
 source $ITEM_DIR/wifi.sh
 source $ITEM_DIR/globalprotect.sh
+source $ITEM_DIR/music.sh
 
 ##### Finalizing Setup #####
 # The below command is only needed at the end of the initial configuration to
