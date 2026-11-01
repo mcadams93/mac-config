@@ -30,6 +30,12 @@ M.setup = function()
     separator = nil,
     zindex = 20,  -- The Z-index of the context window
   }
+
+  vim.api.nvim_create_autocmd('FileType', {
+    pattern = installed_languages,
+    callback = function() vim.treesitter.start() end,
+  })
+
 end
 
 return M
