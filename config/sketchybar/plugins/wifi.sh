@@ -5,7 +5,7 @@ source "$CONFIG_DIR/colors.sh"
 HELPER="$CONFIG_DIR/helpers/wifi_rssi"
 INFO="$($HELPER 2>/dev/null)"
 
-if [ "$INFO" = "disconnected" ]; then
+if [ -z "$INFO" ] || [ "$INFO" = "disconnected" ]; then
   ICON="󰤭"
   COLOR=$GREY
 else

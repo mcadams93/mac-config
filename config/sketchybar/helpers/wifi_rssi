@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+
+INFO=$(/usr/sbin/system_profiler SPAirPortDataType 2>/dev/null)
+
+RSSI=$(echo "$INFO" | awk '/Signal \/ Noise:/ { print $4; exit }')
+
+if [ -z "$RSSI" ]; then
+  echo "disconnected"
+else
+  echo "rssi:$RSSI"
+fi
