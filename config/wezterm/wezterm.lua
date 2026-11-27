@@ -16,8 +16,11 @@ config.window_padding = { left = '0.5cell', right = '0.5cell', top = '0.5cell', 
 config.default_cursor_style = 'BlinkingBar'
 
 config.window_decorations = 'RESIZE'
-config.window_background_opacity = 1.0
+config.window_background_opacity = 0.9
 config.macos_window_background_blur = 30
+
+config.term = "xterm-256color"
+config.front_end = "WebGpu"
 
 -- https://github.com/wez/wezterm/issues/3299#issuecomment-2145712082
 wezterm.on("gui-startup", function(cmd)

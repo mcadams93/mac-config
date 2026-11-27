@@ -6,8 +6,14 @@ M.setup = function()
       types = { 'italic' },
       functions = { 'italic' }
     },
+    transparent_background = true,
+    float = {
+      transparent = true,
+      solid = false,
+    },
     integrations = {
       indent_blankline = {
+        enabled = true,
         scope_color = "surface2"
       },
       native_lsp = {
@@ -21,7 +27,8 @@ M.setup = function()
     custom_highlights = function(colors)
       return {
         FloatBorder = { fg = colors.overlay0 },
-        NormalFloat = { bg = colors.base },
+        NormalFloat = { bg = "none" },
+        TelescopeNormal = { bg = "none" },
         TreesitterContext = { bg = colors.base },
         -- highlight for yank region
         HighlightedyankRegion = { bg = colors.overlay0 },
