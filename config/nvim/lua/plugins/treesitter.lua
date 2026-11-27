@@ -12,7 +12,7 @@ end
 
 M.setup = function()
   local installed_languages = {
-    'cmake', 'vim', 'c', 'cpp', 'lua', 'java', 'python', 'json'
+    'cmake', 'vim', 'c', 'cpp', 'lua', 'java', 'python', 'json', 'markdown', 'markdown_inline'
   }
 
   require('nvim-treesitter').install(installed_languages)

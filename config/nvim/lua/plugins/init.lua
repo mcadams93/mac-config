@@ -50,6 +50,10 @@ vim.pack.add({
   'https://github.com/lewis6991/gitsigns.nvim',
   'https://github.com/tpope/vim-fugitive',
   'https://github.com/tpope/vim-rhubarb',
+
+  -- Obsidian
+  'https://github.com/epwalsh/obsidian.nvim',
+  'https://github.com/MeanderingProgrammer/render-markdown.nvim',
 })
 
 -- File Navigation
@@ -83,3 +87,7 @@ require('plugins/osc52').setup()
 require('plugins/gitsigns').setup()
 require('plugins/fugitive').setup()
 require('plugins/pr-comments').setup()
+
+-- Obsidian
+require('plugins/render-markdown').setup()
+require('plugins/obsidian').setup()

@@ -31,6 +31,7 @@ M.setup = function()
     { '<leader>g',  group = 'goto' },
     { '<leader>p',  group = 'PR' },
     { '<leader>pr', group = 'PR Comments' },
+    { '<leader>n', group = 'Notes/Obsidian' },
   }
 end
 

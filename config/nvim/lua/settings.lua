@@ -54,7 +54,7 @@ if vim.fn.executable('rg') then  -- Use ripgrep as the grep command if available
 end
 
 -- Miscellaneous
-vim.o.conceallevel = 0                                              -- So that I can see `` in markdown files
+vim.o.conceallevel = 2                                              -- For Obsidian
 vim.o.timeoutlen = 600                                              -- By default timeoutlen is 1000 ms
 vim.o.updatetime = 300                                              -- Faster completion
 vim.o.swapfile = false                                              -- Disable the swap file
