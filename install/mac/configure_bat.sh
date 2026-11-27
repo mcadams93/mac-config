@@ -19,7 +19,7 @@ mkdir -p "$bat_themes_dir"
 for theme in "$bat_themes_repo"/themes/*.tmTheme; do
   dest="$bat_themes_dir/$(basename "$theme")"
   if [[ ! -e $dest ]]; then
-    ln -s "$theme" "$dest"
+    ln -sfn "$theme" "$dest"
     echo "Created symlink '$dest'"
   fi
 done

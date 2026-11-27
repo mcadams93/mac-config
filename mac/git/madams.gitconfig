@@ -26,5 +26,9 @@
   # Detect moved or copied lines
   blame = blame -M -C -w
   show-timestamp = show --pretty=format:%ar --quiet
+[push]
+  default = current
 [pull]
   rebase = true
+[core]
+  editor = nvim

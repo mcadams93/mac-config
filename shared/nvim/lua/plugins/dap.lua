@@ -4,7 +4,7 @@ M.setup = function()
   require('mason').setup()
 
   require('mason-nvim-dap').setup({
-    ensure_installed = { 'cppdbg', 'debugpy', 'javadbg' },
+    ensure_installed = { 'debugpy' },
     handlers = {
       function(config)
         -- all sources with no handler get passed here

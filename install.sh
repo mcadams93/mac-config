@@ -1,12 +1,11 @@
-#! /usr/bin/env zsh
-
-# This directory
+#!/usr/bin/env zsh
+set -e
 git_root=${0:a:h}
 
-# Run all scripts in install/
-for script in ${git_root}/install/*; do
-  # Run script
-  echo "Run '$script'"
-  "$script"
+for dir in shared mac; do
+  for script in "${git_root}/install/${dir}"/*.sh(N); do
+    echo "→ Running ${script:t}"
+    "$script"
+  done
 done
 

@@ -144,12 +144,13 @@ source "${config_dir}/gt.zsh"
 
 path=("$HOME/.local/bin" $path)
 path=("$HOME/go/bin" $path)
-path=("${config_dir}/../bin" $path)
 
 # Zoxide
-# eval "$(zoxide init zsh --cmd cd)"
-eval "$(zoxide init zsh)"
-alias cd="z"
+command -v zoxide &>/dev/null && eval "$(zoxide init zsh --cmd cd)"
 
-# Eza
-alias ls="eza -l -a --git -h --icons"
+# Platform overlays — probed, optional.
+for overlay in \
+    "$HOME/.config/dotfiles-overlay/zsh/overlay.zsh" \
+    "$HOME/.local/share/madams-setup/config/overlay.zsh"; do
+  [[ -r "$overlay" ]] && source "$overlay"
+done

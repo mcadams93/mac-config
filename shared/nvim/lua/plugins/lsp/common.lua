@@ -1,7 +1,7 @@
 local M = {}
 
 -- Highlight references of symbol under cursor if lsp has capability
-local function maybe_highlight_references(client, bufnr)
+function M.maybe_highlight_references(client, bufnr)
   -- Server capabilities spec:
   -- https://microsoft.github.io/language-server-protocol/specifications/lsp/3.17/specification/#serverCapabilities
   if client.server_capabilities.documentHighlightProvider then
@@ -22,7 +22,7 @@ local function maybe_highlight_references(client, bufnr)
   end
 end
 
-local function show_inlay_hints(bufnr)
+function M.show_inlay_hints(bufnr)
   local augroup = vim.api.nvim_create_augroup('ClangdInlayHints', { clear = false })
   vim.api.nvim_clear_autocmds({ buffer = bufnr, group = augroup })
   vim.api.nvim_create_autocmd({ 'BufEnter', 'BufWinEnter', 'TabEnter', 'BufWritePost', 'TextChanged', 'InsertLeave' }, {
@@ -45,13 +45,11 @@ function M.bind_keys(bufnr, opts)
   opts = opts or {}
   local map = require('util').map
 
-  -- Only bind key for this buffer
   local bufmap = function(mode, lhs, rhs, opts)
     opts.buffer = bufnr
     map(mode, lhs, rhs, opts)
   end
 
-  -- Mappings.
   -- See `:help vim.lsp.*` for documentation on any of the below functions
   bufmap('n', '<leader>K', function() vim.lsp.buf.hover { border = 'rounded' } end, { desc = 'LSP: Display information about symbol under cursor' })
   bufmap({ 'n', 'i' }, '<C-k>', vim.lsp.buf.signature_help, { desc = 'LSP: Display signature information about symbol under cursor' })
@@ -77,7 +75,7 @@ function M.bind_keys(bufnr, opts)
   bufmap('n', '<leader>gi', pickers.lsp_implementations, { desc = 'Telescope: Go to implementation of symbol under cursor' })
 end
 
-M.setup = function()
+function M.setup()
   require('mason').setup {}
   require('mason-lspconfig').setup {
     ensure_installed = { 'lua_ls@3.7.4' },
@@ -87,123 +85,19 @@ M.setup = function()
     },
   }
 
-
   local capabilities = require('cmp_nvim_lsp').default_capabilities()
-  local lspconfig = require('lspconfig')
 
   require('lazydev').setup()
   vim.lsp.config('lua_ls', {
       on_attach = function(client, bufnr)
       M.bind_keys(bufnr)
-
-      -- Highlight references of symbold under cursor
-      maybe_highlight_references(client, bufnr)
+      M.maybe_highlight_references(client, bufnr)
     end,
     settings = {
       Lua = {
            completion = { callSnippet = 'Replace' }
       }
     },
-    capabilities = capabilities
-  })
-
-  vim.lsp.config('pylsp', {
-      on_attach = function(client, bufnr)
-      M.bind_keys(bufnr)
-
-      -- Highlight references of symbold under cursor
-      maybe_highlight_references(client, bufnr)
-    end,
-    root_dir = lspconfig.util.root_pattern('pyproject.toml', 'setup.cfg'),
-    settings = {
-      pylsp = {
-        plugins = {
-          jedi_completion = {
-            enabled = true,
-          },
-          jedi_definition = {
-            enabled = true,
-            follow_imports = true,
-            follow_builtin_imports = true,
-          },
-          rope_completion = {
-            enabled = false,
-          },
-          rope_autoimport = {
-            enabled = false,
-          },
-          pycodestyle = {
-            enabled = false,  -- replaced by ruff
-          },
-          pyflakes = {
-            enabled = false,  -- replaced by ruff
-          },
-          ruff = {
-            enabled = false,  -- replaced by ruff
-          },
-          isort = {
-            enabled = false,  -- replaced by ruff
-          },
-          mccabe = {
-            enabled = false,  -- replaced by ruff
-          }
-        }
-      }
-    },
-    capabilities = capabilities
-  })
-
-  vim.lsp.config('ruff', {
-    init_options = {
-      settings = {
-        configurationPreference = 'editorFirst',
-        organizeImports = true,
-        showSyntaxErrors = true,
-        lint = {
-          enable = true,
-          select = {
-            'E',    -- pycodestyle
-            'W',    -- pycodestyle
-            'F',    -- pyflakes
-            'I',    -- isort
-            'FIX',  -- flake8-fixme
-            'C90',  -- mccabe
-          },
-          ignore = {
-            'E501',  -- line-too-long
-          },
-        },
-      }
-    },
-    root_dir = lspconfig.util.root_pattern('pyproject.toml', 'setup.cfg'),
-  })
-
-
-  vim.lsp.config('clangd', {
-      on_attach = function(client, bufnr)
-      show_inlay_hints(bufnr)
-      M.bind_keys(bufnr)
-
-      -- Highlight references of symbold under cursor
-      maybe_highlight_references(client, bufnr)
-    end,
-    cmd = {
-      'clangd',
-      '--background-index',
-      '--pch-storage=memory',
-      '--clang-tidy',
-      '--suggest-missing-includes',
-      '--all-scopes-completion',
-      '--pretty',
-      '--header-insertion=never',
-      '--completion-style=detailed',
-      '-j=4',
-      '--header-insertion-decorators',
-    },
-    filetypes = { 'c', 'cpp', 'objc', 'objcpp' },
-    root_dir = lspconfig.util.root_pattern('compile_commands.json'),
-    single_file_support = false,
-    init_option = { fallbackFlags = { '-std=c++17' } },
     capabilities = capabilities
   })
 end
