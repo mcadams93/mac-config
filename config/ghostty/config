@@ -1,0 +1,17 @@
+font-family = JetBrains Mono
+font-style = Medium
+font-size = 16
+font-feature = -calt
+font-feature = -clig
+font-feature = -liga
+
+theme = Catppuccin Macchiato
+
+window-padding-x = 8
+window-padding-y = 8
+cursor-style = bar
+cursor-style-blink = true
+macos-titlebar-style = tabs
+background-opacity = 0.9
+unfocused-split-opacity = 0.9
+macos-option-as-alt = true
