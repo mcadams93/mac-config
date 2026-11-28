@@ -88,6 +88,30 @@ function M.setup()
   local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
   require('lazydev').setup()
+
+  vim.lsp.config('clangd', {
+    cmd = { 'clangd',
+      '--background-index',
+      '--clang-tidy',
+      '--header-insertion=iwyu',
+      '--completion-style=detailed',
+      '--function-arg-placeholders',
+    },
+    on_attach = function(client, bufnr)
+      M.bind_keys(bufnr)
+      M.maybe_highlight_references(client, bufnr)
+    end,
+    capabilities = capabilities,
+  })
+
+  vim.lsp.config('metals', {
+    on_attach = function(client, bufnr)
+      M.bind_keys(bufnr)
+      M.maybe_highlight_references(client, bufnr)
+    end,
+    capabilities = capabilities,
+  })
+
   vim.lsp.config('lua_ls', {
       on_attach = function(client, bufnr)
       M.bind_keys(bufnr)

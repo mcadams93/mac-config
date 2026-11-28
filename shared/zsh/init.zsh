@@ -138,6 +138,7 @@ fi
 
 source "${config_dir}/fzf.zsh"
 source "${config_dir}/fzf_git.zsh"
+command -v bazel &>/dev/null && source "${config_dir}/fzf_bazel.zsh"
 source "${config_dir}/gt.zsh"
 
 # PATH
