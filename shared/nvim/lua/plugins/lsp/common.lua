@@ -99,7 +99,7 @@ function M.setup()
       '--clang-tidy',
       '--header-insertion=iwyu',
       '--completion-style=detailed',
-      '--function-arg-placeholders',
+      '--function-arg-placeholders=1',
     },
     on_attach = function(client, bufnr)
       M.bind_keys(bufnr)
@@ -128,6 +128,9 @@ function M.setup()
     },
     capabilities = capabilities
   })
+
+  -- Enable non-mason servers (mason-lspconfig's automatic_enable handles mason-installed ones)
+  vim.lsp.enable('clangd')
 end
 
 return M

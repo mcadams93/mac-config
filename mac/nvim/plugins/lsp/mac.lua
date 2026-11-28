@@ -73,6 +73,8 @@ function M.setup()
     },
     root_dir = lspconfig.util.root_pattern('pyproject.toml', 'setup.cfg'),
   })
+
+  vim.lsp.enable({'pylsp', 'ruff'})
 end
 
 return M
