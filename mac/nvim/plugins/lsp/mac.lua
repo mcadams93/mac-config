@@ -2,7 +2,6 @@ local common = require('plugins.lsp.common')
 local M = {}
 
 function M.setup()
-  local lspconfig = require('lspconfig')
   local capabilities = require('cmp_nvim_lsp').default_capabilities()
 
   vim.lsp.config('pylsp', {
@@ -10,7 +9,6 @@ function M.setup()
       common.bind_keys(bufnr)
       common.maybe_highlight_references(client, bufnr)
     end,
-    root_dir = lspconfig.util.root_pattern('pyproject.toml', 'setup.cfg'),
     settings = {
       pylsp = {
         plugins = {
@@ -71,10 +69,23 @@ function M.setup()
         },
       }
     },
-    root_dir = lspconfig.util.root_pattern('pyproject.toml', 'setup.cfg'),
   })
 
-  vim.lsp.enable({'pylsp', 'ruff'})
+  -- Coursier installs metals to ~/Library/Application Support/Coursier/bin/ on macOS
+  -- Metals requires Java 17+; use coursier-managed JDK if system JDK is too old
+  local cs_bin = vim.fn.expand('~/Library/Application Support/Coursier/bin')
+  local metals_env = nil
+  local cs_java_home = vim.fn.system('"' .. cs_bin .. '/cs" java-home --jvm 17 2>/dev/null'):gsub('%s+$', '')
+  if vim.v.shell_error == 0 and cs_java_home ~= '' then
+    metals_env = { JAVA_HOME = cs_java_home }
+  end
+
+  vim.lsp.config('metals', {
+    cmd = { cs_bin .. '/metals' },
+    cmd_env = metals_env,
+  })
+
+  vim.lsp.enable({'pylsp', 'ruff', 'metals'})
 end
 
 return M

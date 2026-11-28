@@ -130,6 +130,7 @@ function M.setup()
   })
 
   -- Enable non-mason servers (mason-lspconfig's automatic_enable handles mason-installed ones)
+  -- pylsp, ruff, and metals are enabled by platform overlays (mac.lua / work.lua)
   vim.lsp.enable('clangd')
 end
 
