@@ -63,7 +63,11 @@ function M.bind_keys(bufnr, opts)
     vim.keymap.set('n', '<leader>cF', function() vim.lsp.buf.format { async = true } end, { desc = 'LSP: Format code' })
   end
   bufmap('n', '<leader>ca', vim.lsp.buf.code_action, { desc = 'LSP: Display and execute code actions' })
-  bufmap('n', '<leader>o', '<cmd>:ClangdSwitchSourceHeader<CR>', { desc = 'LSP: Switch between source and header file' })
+  -- Only add ClangdSwitchSourceHeader for C/C++ files where clangd is active
+  local ft = vim.bo[bufnr].filetype
+  if ft == 'c' or ft == 'cpp' or ft == 'objc' or ft == 'objcpp' then
+    bufmap('n', '<leader>o', '<cmd>ClangdSwitchSourceHeader<cr>', { desc = 'LSP: Switch between source and header file' })
+  end
 
   -- register telescope pickers
   local pickers = require 'plugins/telescope_pickers'
@@ -106,7 +110,7 @@ function M.setup()
 
   vim.lsp.config('metals', {
     on_attach = function(client, bufnr)
-      M.bind_keys(bufnr)
+      M.bind_keys(bufnr, { skip_format = true })
       M.maybe_highlight_references(client, bufnr)
     end,
     capabilities = capabilities,
