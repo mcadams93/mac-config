@@ -85,7 +85,7 @@ function M.setup()
     cmd_env = metals_env,
   })
 
-  vim.lsp.enable({'pylsp', 'ruff', 'metals'})
+  vim.lsp.enable({'pylsp', 'ruff'})
 end
 
 return M

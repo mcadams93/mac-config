@@ -20,6 +20,7 @@ vim.pack.add({
   'https://github.com/stevearc/dressing.nvim',
   { src = 'https://github.com/Bekaboo/dropbar.nvim', version = 'v14.2.1' },
   'https://github.com/j-hui/fidget.nvim',
+  'https://github.com/MeanderingProgrammer/render-markdown.nvim',
 
   -- LSP, completion, formatting
   'https://github.com/hrsh7th/nvim-cmp',
@@ -33,6 +34,7 @@ vim.pack.add({
   'https://github.com/jay-babu/mason-nvim-dap.nvim',
   'https://github.com/mfussenegger/nvim-dap',
   'https://github.com/neovim/nvim-lspconfig',
+  'https://github.com/p00f/clangd_extensions.nvim',
   'https://github.com/folke/lazydev.nvim',
   'https://github.com/williamboman/mason-lspconfig.nvim',
   { src = 'https://github.com/L3MON4D3/LuaSnip', version = 'v2.4.0' },
@@ -65,6 +67,7 @@ require('mini.icons').setup()
 require('plugins/which-key').setup()
 require('plugins/lualine').setup()
 require('plugins/dressing').setup()
+require('plugins/render-markdown').setup()
 
 
 -- LSP, completion, formatting
@@ -73,6 +76,7 @@ require('plugins/luasnip').setup()
 require('plugins/auto_completion').setup()
 require('plugins/dap').setup()
 require('plugins/lspconfig').setup()
+require('plugins/clangd_extensions').setup()
 
 -- Syntax and editing
 require('plugins/treesitter').setup()

@@ -2,33 +2,24 @@ local M = {}
 
 M.setup = function()
   local conform = require('conform')
+  -- Use brew's llvm clang-format on macOS (not on PATH by default)
+  if vim.fn.has('mac') == 1 then
+    local brew_prefix = vim.fn.trim(vim.fn.system('brew --prefix llvm 2>/dev/null'))
+    local brew_clang_format = brew_prefix .. '/bin/clang-format'
+    if vim.fn.executable(brew_clang_format) == 1 then
+      conform.formatters.clang_format = { command = brew_clang_format }
+    end
+  end
+
   conform.setup {
     log_level = vim.log.levels.DEBUG,
-    --formatters_by_ft = {
-    --  java = { 'jfmt', lsp_format = 'never' },
-    --  python = { 'ruff_format', lsp_format = 'fallback' },
-    --  cpp = { 'clang_format' },
-    --},
+    formatters_by_ft = {
+      cpp = { 'clang_format' },
+      python = { 'ruff_format', lsp_format = 'fallback' },
+    },
     default_format_opts = {
       lsp_format = 'fallback',
     },
-    --formatters = {
-    --  jfmt = {
-    --    command = function()
-    --      local fname = vim.api.nvim_buf_get_name(0)
-    --      local root = require('util').bazel_workspace(fname)
-    --      if root then
-    --        local tool = vim.fs.joinpath(root, 'tools', 'jfmt')
-    --        if vim.fn.executable(tool) == 1 then
-    --          return tool
-    --        end
-    --      end
-    --      return 'jfmt'
-    --    end,
-    --    args = { '--assume-filename', '$FILENAME', '-' },
-    --    stdin = true,
-    --  },
-    --}
   }
 
   local map = require('util').map

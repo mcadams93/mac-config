@@ -109,6 +109,7 @@ function M.setup()
   })
 
   vim.lsp.config('metals', {
+    filetypes = { 'scala', 'sbt', 'java' },
     on_attach = function(client, bufnr)
       M.bind_keys(bufnr, { skip_format = true })
       M.maybe_highlight_references(client, bufnr)
@@ -130,8 +131,8 @@ function M.setup()
   })
 
   -- Enable non-mason servers (mason-lspconfig's automatic_enable handles mason-installed ones)
-  -- pylsp, ruff, and metals are enabled by platform overlays (mac.lua / work.lua)
-  vim.lsp.enable('clangd')
+  -- pylsp and ruff are enabled by platform overlays (mac.lua / work.lua)
+  vim.lsp.enable({'clangd', 'metals'})
 end
 
 return M

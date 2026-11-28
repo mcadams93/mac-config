@@ -1,0 +1,148 @@
+{
+    "inc": {
+        "prefix": "inc",
+        "body": [
+          "#include \"${1:}\""
+        ],
+        "description": "#include \"...\""
+    },
+    "Inc": {
+        "prefix": "Inc",
+        "body": [
+          "#include <${1:}>"
+        ],
+        "description": "#include <...>"
+    },
+    "/**": {
+        "prefix": "/**",
+        "body": [
+          "/**",
+          " * ${0:}",
+          " */"
+        ],
+        "description": "Doxygen-style comment"
+    },
+    "for": {
+        "prefix": "for",
+        "body": [
+            "for (${1:size_t} ${2:i} = ${3:0}; $2 < ${4:length}; $2++) {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Code snippet for 'for' loop"
+    },
+    "forr": {
+        "prefix": "forr",
+        "body": [
+            "for (${1:size_t} ${2:i} = ${3:length} - 1; $2 >= ${4:0}; $2--) {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Code snippet for reverse 'for' loop"
+    },
+    "do": {
+        "prefix": "do",
+        "body": ["do {", "\t$2", "} while($1);"],
+        "description": "Code snippet for do...while loop"
+    },
+    "while": {
+        "prefix": "while",
+        "body": ["while ($1) {", "\t$2", "}"],
+        "description": ""
+    },
+    "foreach": {
+        "prefix": "foreach",
+        "body": [
+            "for(${1:auto} ${2:var} : ${3:collection_to_loop}) {",
+            "\t$0",
+            "}"
+        ],
+        "description": "Code snippet for range-based for loop (c++11) statement"
+    },
+    "if": {
+        "prefix": "if",
+        "body": ["if ($1) {", "\t$0", "}"],
+        "description": "Code snippet for if statement"
+    },
+    "else": {
+        "prefix": "else",
+        "body": ["else {", "\t$0", "}"],
+        "description": "Code snippet for else statement"
+    },
+    "else if": {
+        "prefix": "else if",
+        "body": ["else if ($1) {", "\t$0", "}"],
+        "description": "Code snippet for else-if statement"
+    },
+    "class": {
+        "prefix": "class",
+        "body": [
+            "class ${1:MyClass} {",
+            "public:",
+            "\t$1();",
+            "\t$1($1 &&) = default;",
+            "\t$1(const $1 &) = default;",
+            "\t$1 &operator=($1 &&) = default;",
+            "\t$1 &operator=(const $1 &) = default;",
+            "\t~$1();",
+            "",
+            "private:",
+            "\t$2",
+            "};",
+            "",
+            "$1::$1() {",
+            "}",
+            "",
+            "$1::~$1() {",
+            "}"
+        ],
+        "description": "Code snippet for class"
+    },
+    "eclass": {
+        "prefix": "eclass",
+        "body": [
+            "class ${1:MyClass} {",
+            "public:",
+            "\t$2",
+            "private:",
+            "\t$3",
+            "};",
+            ""
+        ],
+        "description": "Code snippet for empty class"
+    },
+    "classi": {
+        "prefix": "classi",
+        "body": [
+            "class ${1:MyClass} {",
+            "public:",
+            "\t$1() = default;",
+            "\t$1($1 &&) = default;",
+            "\t$1(const $1 &) = default;",
+            "\t$1 &operator=($1 &&) = default;",
+            "\t$1 &operator=(const $1 &) = default;",
+            "\t~$1() = default;",
+            "",
+            "private:",
+            "\t$2",
+            "};"
+        ],
+        "description": "Code snippet for class with inline constructor/destructor"
+    },
+    "struct": {
+        "prefix": "struct",
+        "body": ["struct ${1:MyStruct} {", "\t$0", "};"],
+        "description": "Code snippet for struct"
+    },
+    "switch": {
+        "prefix": "switch",
+        "body": [
+            "switch (${1:switch_on}) {",
+            "\tdefault:",
+            "\t\t$0",
+            "\t\tbreak;",
+            "}"
+        ],
+        "description": "Code snippet for switch statement"
+    }
+}
